@@ -1,0 +1,26 @@
+{
+  "name": "framework-cickoff",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:all": "npx playwright test",
+    "test:admin-setup": "npx playwright test --project=admin-setup",
+    "test:admin": "npx playwright test --project=admin-tests",
+    "test:user-setup": "npx playwright test --project=user-setup",
+    "test:user": "npx playwright test --project=user-tests",
+    "show-report": "npx playwright show-report",
+    "onlyUser-Inventory-Spec": "npx playwright test tests/e2e/products/user-inventory.spec.ts --project=user-tests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.2",
+    "dotenv": "^17.4.2",
+    "typescript": "^7.0.2"
+  }
+}
