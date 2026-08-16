@@ -20,7 +20,7 @@ await loginPage.navigate();
 // SUCCESSFUL LOGIN TESTS
 // ==========================================
 //before each run in each test.
-test('should login successfully with standard_user credentials', async () => {
+test('@smokae should login successfully with standard_user credentials', async () => {
 const inventoryPage = await loginPage.login('standard_user', 'secret_sauce');
 await inventoryPage.verifyPageTitle('Products');
 
@@ -28,7 +28,7 @@ await inventoryPage.verifyPageTitle('Products');
 await expect(loginPage.page).toHaveURL(/inventory/);
 });
 
-test('should display login form on initial load', async () => {
+test('@smoke should display login form on initial load', async () => {
 const isFormVisible = await loginPage.isLoginFormVisible();
 expect(isFormVisible).toBe(true);
 });
@@ -37,35 +37,35 @@ expect(isFormVisible).toBe(true);
 // ERROR HANDLING TESTS
 // ==========================================
 
-test('should show error for invalid credentials', async () => {
+test('@smoke should show error for invalid credentials', async () => {
 await loginPage.login('invalid_user', 'wrong_password');
 
 const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Username and password do not match');
 });
 
-test('should show error for locked out user', async () => {
+test('@smoke should show error for locked out user', async () => {
 await loginPage.login('locked_out_user', 'secret_sauce');
 
 const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Sorry, this user has been locked out');
 });
 
-test('should show error when username is empty', async () => {
+test('@smoke should show error when username is empty', async () => {
 await loginPage.login('', 'secret_sauce');
 
 const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Username is required');
 });
 
-test('should show error when password is empty', async () => {
+test('@smoke should show error when password is empty', async () => {
 await loginPage.login('standard_user', '');
 
 const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Password is required');
 });
 
-test('should show error when both fields are empty', async () => {
+test('@smoke should show error when both fields are empty', async () => {
 await loginPage.clickLogin();
 
 const isErrorVisible = await loginPage.isErrorVisible();
@@ -79,7 +79,7 @@ expect(errorText).toContain('Username is required');
 // FORM INTERACTION TESTS
 // ==========================================
 
-test('should clear form fields', async () => {
+test('@smoke should clear form fields', async () => {
 await loginPage.enterUsername('test_user');
 await loginPage.enterPassword('test_password');
 
@@ -91,7 +91,7 @@ const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Username is required');
 });
 
-test('should be able to dismiss error message', async () => {
+test('@smoke should be able to dismiss error message', async () => {
 await loginPage.login('invalid', 'invalid');
 
 // Error should be visible
