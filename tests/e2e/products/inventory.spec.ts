@@ -8,16 +8,16 @@ test.describe('Inventory Page', () => {
 // PRODUCT DISPLAY TESTS
 // ==========================================
 
-test('@smoke should display all 6 products', async ({ inventoryPage }) => {
+test(' should display all 6 products', async ({ inventoryPage }) => {
 const productCount = await inventoryPage.getProductCount();
 expect(productCount).toBe(6);
 });
 
-test('@smoke should display page title', async ({ inventoryPage }) => {
+test(' should display page title', async ({ inventoryPage }) => {
 await inventoryPage.verifyPageTitle('Products');
 });
 
-test('@smoke should display product details', async ({ inventoryPage }) => {
+test(' should display product details', async ({ inventoryPage }) => {
 const details = await inventoryPage.getProductDetails('Sauce Labs Backpack');
 
 expect(details.name).toBe('Sauce Labs Backpack');
@@ -29,14 +29,14 @@ expect(details.price).toBe(29.99);
 // ADD TO CART TESTS
 // ==========================================
 
-test('@smoke should add product to cart', async ({ inventoryPage }) => {
+test(' should add product to cart', async ({ inventoryPage }) => {
 await inventoryPage.addProductToCart('Sauce Labs Backpack');
 
 const cartCount = await inventoryPage.getCartCount();
 expect(cartCount).toBe(1);
 });
 
-test('@smoke should add multiple products to cart', async ({ inventoryPage }) => {
+test('should add multiple products to cart', async ({ inventoryPage }) => {
 await inventoryPage.addProductToCart('Sauce Labs Backpack');
 await inventoryPage.addProductToCart('Sauce Labs Bike Light');
 await inventoryPage.addProductToCart('Sauce Labs Bolt T-Shirt');

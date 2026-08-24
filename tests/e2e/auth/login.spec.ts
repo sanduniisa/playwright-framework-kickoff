@@ -28,7 +28,7 @@ await inventoryPage.verifyPageTitle('Products');
 await expect(loginPage.page).toHaveURL(/inventory/);
 });
 
-test('@smoke should display login form on initial load', async () => {
+test('should display login form on initial load', async () => {
 const isFormVisible = await loginPage.isLoginFormVisible();
 expect(isFormVisible).toBe(true);
 });
