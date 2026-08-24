@@ -37,35 +37,35 @@ expect(isFormVisible).toBe(true);
 // ERROR HANDLING TESTS
 // ==========================================
 
-test('@smoke should show error for invalid credentials', async () => {
+test(' should show error for invalid credentials', async () => {
 await loginPage.login('invalid_user', 'wrong_password');
 
 const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Username and password do not match');
 });
 
-test('@smoke should show error for locked out user', async () => {
+test(' should show error for locked out user', async () => {
 await loginPage.login('locked_out_user', 'secret_sauce');
 
 const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Sorry, this user has been locked out');
 });
 
-test('@smoke should show error when username is empty', async () => {
+test(' should show error when username is empty', async () => {
 await loginPage.login('', 'secret_sauce');
 
 const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Username is required');
 });
 
-test('@smoke should show error when password is empty', async () => {
+test(' should show error when password is empty', async () => {
 await loginPage.login('standard_user', '');
 
 const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Password is required');
 });
 
-test('@smoke should show error when both fields are empty', async () => {
+test(' should show error when both fields are empty', async () => {
 await loginPage.clickLogin();
 
 const isErrorVisible = await loginPage.isErrorVisible();
@@ -79,7 +79,7 @@ expect(errorText).toContain('Username is required');
 // FORM INTERACTION TESTS
 // ==========================================
 
-test('@smoke should clear form fields', async () => {
+test(' should clear form fields', async () => {
 await loginPage.enterUsername('test_user');
 await loginPage.enterPassword('test_password');
 
@@ -91,7 +91,7 @@ const errorText = await loginPage.getErrorMessage();
 expect(errorText).toContain('Username is required');
 });
 
-test('@smoke should be able to dismiss error message', async () => {
+test(' should be able to dismiss error message', async () => {
 await loginPage.login('invalid', 'invalid');
 
 // Error should be visible
