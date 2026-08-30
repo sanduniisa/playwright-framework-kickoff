@@ -4,6 +4,10 @@ declare const process: {
   env: {
     CI?: string;
     REQRES_API_KEY?: string;
+    SAUCEDEMO_URL?: string;
+    PARABANK_URL?: string;
+    REQRES_URL?: string;
+    MOCK_API_URL?: string;
   };
 };
 
@@ -32,11 +36,12 @@ export default defineConfig({
     acceptDownloads: true,
 
     // Headless mode: true = no browser window, false = see browser
-    headless: false,
+    // CI runners have no display server, so headed mode must stay off there
+    headless: !!process.env.CI,
 
-    // Slow down browser actions (in milliseconds) - useful for watching tests
+    // Slow down browser actions (in milliseconds) - useful for watching tests locally only
     launchOptions: {
-      slowMo: 1000,
+      slowMo: process.env.CI ? 0 : 1000,
     },
 
     // Screenshot on failure
@@ -91,7 +96,7 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         storageState: "playwright/.auth/admin.json",
-        baseURL: 'https://www.saucedemo.com',
+        baseURL: process.env.SAUCEDEMO_URL ?? 'https://www.saucedemo.com',
       },
       dependencies: ["admin-setup"],
       testMatch: /.*admin.*\.spec\.ts/,
@@ -102,7 +107,7 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         storageState: "playwright/.auth/user.json",
-        baseURL: 'https://www.saucedemo.com',
+        baseURL: process.env.SAUCEDEMO_URL ?? 'https://www.saucedemo.com',
       },
       dependencies: ["user-setup"],
       testMatch: /.*user.*\.spec\.ts/,
@@ -134,7 +139,7 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         storageState: "playwright/.auth/bank-admin.json",
-        baseURL: 'https://parabank.parasoft.com/parabank',
+        baseURL: process.env.PARABANK_URL ?? 'https://parabank.parasoft.com/parabank',
       },
       dependencies: ["bank-admin-setup"],
       testMatch: /.*bank-admin.*\.spec\.ts/
@@ -178,7 +183,7 @@ export default defineConfig({
     {
       name: "reqres-api",
       use: {
-        baseURL: "https://reqres.in",
+        baseURL: process.env.REQRES_URL ?? "https://reqres.in",
         extraHTTPHeaders: {
           Accept: "application/json",
           "x-api-key":
@@ -191,7 +196,7 @@ export default defineConfig({
     {
       name: "mock-api",
       use: {
-        baseURL: "https://demo.playwright.dev/api-mocking",
+        baseURL: process.env.MOCK_API_URL ?? "https://demo.playwright.dev/api-mocking",
         ...devices["Desktop Chrome"],
       },
     },

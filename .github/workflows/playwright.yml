@@ -63,6 +63,10 @@ jobs:
           ${{ inputs.headed == true && '--headed' || '' }}
       env:
         CI: 'true'
+        SAUCEDEMO_URL: https://www.saucedemo.com
+        PARABANK_URL: https://parabank.parasoft.com/parabank
+        REQRES_URL: https://reqres.in
+        MOCK_API_URL: https://demo.playwright.dev/api-mocking
 
     # Always upload the report — even if tests fail
     - name: Upload HTML Report
