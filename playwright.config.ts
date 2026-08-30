@@ -1,15 +1,21 @@
 import { defineConfig, devices } from "@playwright/test";
+import "dotenv/config";
+import { resolveEnvironment } from "./config/environments";
 
 declare const process: {
   env: {
     CI?: string;
     REQRES_API_KEY?: string;
+    TEST_ENV?: string;
     SAUCEDEMO_URL?: string;
     PARABANK_URL?: string;
     REQRES_URL?: string;
     MOCK_API_URL?: string;
   };
 };
+
+// Selects dev/qa/stg/prod URLs — see config/environments.ts to add environments or apps.
+const env = resolveEnvironment(process.env.TEST_ENV);
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -96,7 +102,7 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         storageState: "playwright/.auth/admin.json",
-        baseURL: process.env.SAUCEDEMO_URL ?? 'https://www.saucedemo.com',
+        baseURL: process.env.SAUCEDEMO_URL ?? env.sauceDemoUrl,
       },
       dependencies: ["admin-setup"],
       testMatch: /.*admin.*\.spec\.ts/,
@@ -107,7 +113,7 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         storageState: "playwright/.auth/user.json",
-        baseURL: process.env.SAUCEDEMO_URL ?? 'https://www.saucedemo.com',
+        baseURL: process.env.SAUCEDEMO_URL ?? env.sauceDemoUrl,
       },
       dependencies: ["user-setup"],
       testMatch: /.*user.*\.spec\.ts/,
@@ -139,7 +145,7 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         storageState: "playwright/.auth/bank-admin.json",
-        baseURL: process.env.PARABANK_URL ?? 'https://parabank.parasoft.com/parabank',
+        baseURL: process.env.PARABANK_URL ?? env.parabankUrl,
       },
       dependencies: ["bank-admin-setup"],
       testMatch: /.*bank-admin.*\.spec\.ts/
@@ -183,7 +189,7 @@ export default defineConfig({
     {
       name: "reqres-api",
       use: {
-        baseURL: process.env.REQRES_URL ?? "https://reqres.in",
+        baseURL: process.env.REQRES_URL ?? env.reqresUrl,
         extraHTTPHeaders: {
           Accept: "application/json",
           "x-api-key":
@@ -196,7 +202,7 @@ export default defineConfig({
     {
       name: "mock-api",
       use: {
-        baseURL: process.env.MOCK_API_URL ?? "https://demo.playwright.dev/api-mocking",
+        baseURL: process.env.MOCK_API_URL ?? env.mockApiUrl,
         ...devices["Desktop Chrome"],
       },
     },

@@ -24,6 +24,16 @@ on:
         description: 'Playwright project to run (e.g. chromium). Leave empty for default.'
         required: false
         default: ''
+      environment:
+        description: 'Target environment (see config/environments.ts)'
+        required: false
+        default: 'qa'
+        type: choice
+        options:
+          - dev
+          - qa
+          - stg
+          - prod
       headed:
         description: 'Run in headed mode'
         required: false
@@ -63,10 +73,7 @@ jobs:
           ${{ inputs.headed == true && '--headed' || '' }}
       env:
         CI: 'true'
-        SAUCEDEMO_URL: https://www.saucedemo.com
-        PARABANK_URL: https://parabank.parasoft.com/parabank
-        REQRES_URL: https://reqres.in
-        MOCK_API_URL: https://demo.playwright.dev/api-mocking
+        TEST_ENV: ${{ inputs.environment || 'qa' }}
 
     # Always upload the report — even if tests fail
     - name: Upload HTML Report

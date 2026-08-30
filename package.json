@@ -10,6 +10,10 @@
     "test:admin": "npx playwright test --project=admin-tests",
     "test:user-setup": "npx playwright test --project=user-setup",
     "test:user": "npx playwright test --project=user-tests",
+    "test:dev": "cross-env TEST_ENV=dev npx playwright test",
+    "test:qa": "cross-env TEST_ENV=qa npx playwright test",
+    "test:stg": "cross-env TEST_ENV=stg npx playwright test",
+    "test:prod": "cross-env TEST_ENV=prod npx playwright test",
     "show-report": "npx playwright show-report",
     "onlyUser-Inventory-Spec": "npx playwright test tests/e2e/products/user-inventory.spec.ts --project=user-tests"
   },
@@ -20,6 +24,7 @@
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@types/node": "^26.1.2",
+    "cross-env": "^10.1.0",
     "dotenv": "^17.4.2",
     "typescript": "^7.0.2"
   }
