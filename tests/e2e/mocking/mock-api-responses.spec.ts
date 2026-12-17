@@ -5,7 +5,7 @@
  * to replace real API responses with mock data.
  *
  * Demo site: https://demo.playwright.dev/api-mocking
- * Trainer: Dhanushka Akila Samaranayake
+ * T
  */
 
 import { test, expect } from 'fixtures/mock-fixtures';
