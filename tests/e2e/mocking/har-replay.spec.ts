@@ -5,7 +5,7 @@
  * and replaying them in tests for offline / deterministic runs.
  *
  * Demo site: https://demo.playwright.dev/api-mocking
- * Trainer: Dhanushka Akila Samaranayake
+ * 
  */
 
 import { test, expect } from '@playwright/test';
