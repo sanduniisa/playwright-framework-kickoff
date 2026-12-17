@@ -6,7 +6,7 @@
  * route.continue() to modify outgoing requests.
  *
  * Demo site: https://demo.playwright.dev/api-mocking
- * Trainer: Dhanushka Akila Samaranayake
+ * 
  */
 
 import { test, expect } from '@playwright/test';
