@@ -4,7 +4,7 @@
  * Demonstrates how to use route.abort() to block images,
  * stylesheets, tracking scripts, and other resources.
  *
- * Trainer: Dhanushka Akila Samaranayake
+ * 
  */
 
 import { test, expect } from '../../../fixtures/mock-fixtures';
