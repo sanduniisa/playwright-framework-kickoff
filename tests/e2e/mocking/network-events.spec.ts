@@ -6,7 +6,7 @@
  * specific API calls.
  *
  * Demo site: https://demo.playwright.dev/api-mocking
- * Trainer: Dhanushka Akila Samaranayake
+ *
  */
 
 import { test, expect } from '@playwright/test';
